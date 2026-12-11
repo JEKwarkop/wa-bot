@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: wa-bot-swhd
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node index.js
+    healthCheckPath: /
+    envVars:
+      - key: WA_NUMBER
+        sync: false
+      - key: OWNER_NUMBER
+        sync: false
+      - key: STATUS_JIDS
+        sync: false
+      - key: NODE_ENV
+        value: production
